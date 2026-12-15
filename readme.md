@@ -4,7 +4,7 @@
 >
 > The jsPDF library is bundled inline, so PDF generation works fully offline. The only thing loaded from the network is web fonts (Google Fonts), which degrade gracefully to system fonts when offline — so the extension is *nearly* self-contained rather than 100% air-gapped.
 
-**Current version: v2.6**
+**Current version: v2.7**
 
 This README is written to match exactly what the current `index.html` does — every API endpoint it calls, every assumption it makes, and every known limitation — so there's a clear, honest record of the extension's behavior before you put it in front of real transactions.
 
@@ -158,6 +158,10 @@ This extension was built using the **[Manager.io Developer Toolkit](https://gith
 ---
 
 ## 📝 Changelog
+
+### v2.7 — 2026-12-15 (design only)
+- **New look for the opening page:** when the link is opened outside Manager.io (in a normal browser tab), the install steps now use the KSL Solutions standard design. The steps, the Copy Link button and the WhatsApp help are the same. Nothing changes inside Manager.io.
+- **Website link updated:** the "Visit Our Website" button now points to kslsolutions.net.
 
 ### v2.6 — 2026-12-14 (link only)
 - **New:** the opening page (shown when the link is opened outside the program) now links to kslsolutions.net. Nothing else changed.

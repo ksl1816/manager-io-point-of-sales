@@ -1220,6 +1220,46 @@ tr.over-row td{background:rgba(239,68,68,.04) !important}
 .install-footer a{color:var(--accent);font-weight:700;text-decoration:none}
 
 </style>
+<style>
+/* ══ KSL kit v1 — opening page, guide, footer (KSL Portal theme) ══ */
+.kk{--k-bg:#F6F8FB;--k-card:#fff;--k-ink:#1c2430;--k-mute:#6b7685;--k-line:#e2e7ee;--k-brand:#1F56B3;--k-brand-soft:#EAF1FD;--k-ok:#0F8A5F;--k-r:10px;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--k-ink)}
+.kk a{color:var(--k-brand);text-decoration:none;font-weight:600}
+.kk a:hover{text-decoration:underline}
+.kk-logo{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:var(--k-brand);color:#fff;font-weight:800;font-size:12px;flex:0 0 auto}
+.kk-ico{width:13px;height:13px;fill:currentColor;vertical-align:-2px;flex:0 0 auto}
+/* opening page */
+.kk-ov{position:fixed;inset:0;z-index:10000;display:none;background:var(--k-bg);padding:20px 14px;overflow-y:auto}
+.kk-ov.show,.kk-ov.on{display:block}
+.kk-card{background:var(--k-card);border:1px solid var(--k-line);border-radius:var(--k-r);max-width:600px;margin:0 auto;overflow:hidden}
+.kk-top{display:flex;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid var(--k-line);font-size:13px;font-weight:700}
+.kk-top .kk-site{margin-left:auto;font-size:12px}
+.kk-body{padding:18px}
+.kk-title{font-size:18px;font-weight:800;margin:0 0 4px}
+.kk-sub{font-size:13px;color:var(--k-mute);line-height:1.55;margin:0 0 14px}
+.kk-steps{display:flex;flex-direction:column;border:1px solid var(--k-line);border-radius:var(--k-r);overflow:hidden;margin-bottom:14px}
+.kk-step{display:flex;gap:12px;align-items:flex-start;padding:11px 13px;border-top:1px solid var(--k-line)}
+.kk-step:first-child{border-top:0}
+.kk-num{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--k-brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.kk-st{font-size:13.5px;font-weight:700;margin-bottom:3px}
+.kk-sd{font-size:12.5px;color:var(--k-mute);line-height:1.6}
+.kk-sd b{color:var(--k-ink)}
+.kk-linkrow{display:flex;gap:8px;margin-top:8px}
+.kk-link{flex:1;min-width:0;padding:8px 10px;border-radius:7px;border:1px solid var(--k-line);background:var(--k-bg);color:var(--k-ink);font-size:12px;font-family:ui-monospace,Consolas,monospace}
+.kk-copy{flex:0 0 auto;padding:8px 14px;border-radius:7px;border:0;background:var(--k-brand);color:#fff;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.kk-copy.copied{background:var(--k-ok)}
+.kk-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.kk-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:7px;border:1px solid var(--k-line);background:var(--k-card);color:var(--k-ink)!important;font-size:12.5px;font-weight:700;text-decoration:none!important}
+.kk-btn.primary{background:var(--k-brand);border-color:var(--k-brand);color:#fff!important}
+.kk-dismiss{display:block;margin:12px auto 0;padding:7px 14px;border-radius:7px;border:1px solid var(--k-line);background:var(--k-card);color:var(--k-mute);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.kk-legal{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center;padding:10px 18px;border-top:1px solid var(--k-line);background:var(--k-bg);font-size:11.5px;color:var(--k-mute)}
+.kk-legal a{color:var(--k-mute);font-weight:600}
+[data-theme="dark"] .kk{--k-bg:#141414;--k-card:#1c1c1c;--k-ink:#e6e6e6;--k-mute:#b3b3b3;--k-line:#363636;--k-brand:#5ba4e8;--k-brand-soft:#1d3247;--k-ok:#5fd08d}
+[data-theme="dark"] .kk-btn.primary,[data-theme="dark"] .kk-copy,[data-theme="dark"] .kk-num,[data-theme="dark"] .kk-logo{color:#0d1524!important}
+.kk-ov h2{border:0;background:none}
+#installOverlay.kk-ov{align-items:flex-start;justify-content:center}
+#installOverlay>.kk-card{width:100%}
+/* ══ end KSL opening page ══ */
+</style>
 </head>
 <body>
 
@@ -1230,53 +1270,49 @@ tr.over-row td{background:rgba(239,68,68,.04) !important}
      standalone — it only talks to Manager.io through managerAppContext /
      postMessage — so rather than showing a broken/frozen app, this explains
      what to do. ══ -->
-<div class="install-overlay" id="installOverlay" style="display:none">
-  <div class="install-card">
-    <div class="install-icon">🧩</div>
-    <h2 class="install-title">This is a Manager.io Extension</h2>
-    <p class="install-sub">You're viewing this page directly in a browser — it only works when installed inside Manager.io. Follow the steps below to add it.</p>
-
-    <div class="install-steps">
-      <div class="install-step">
-        <span class="install-step-num">1</span>
+<div class="kk-ov kk" id="installOverlay" style="display:none">
+  <div class="kk-card">
+    <div class="kk-top"><span class="kk-logo">K</span>KSL Solutions<a class="kk-site" href="https://kslsolutions.net/" target="_blank" rel="noopener">kslsolutions.net</a></div>
+    <div class="kk-body">
+    <h2 class="kk-title">POS Terminal — Manager.io extension</h2>
+    <p class="kk-sub">You're viewing this page directly in a browser — it only works when installed inside Manager.io. Follow the steps below to add it.</p>
+    <div class="kk-steps">
+      <div class="kk-step">
+        <span class="kk-num">1</span>
         <div>
-          <div class="install-step-title">Open Manager.io</div>
-          <div class="install-step-desc">Open your business, go to the <strong>Settings</strong> tab, and select <strong>Extensions</strong> (on newer versions there's also a top-level Extensions icon in the main navigation).</div>
+          <div class="kk-st">Open Manager.io</div>
+          <div class="kk-sd">Open your business, go to the <b>Settings</b> tab, and select <b>Extensions</b> (on newer versions there's also a top-level Extensions icon in the main navigation).</div>
         </div>
       </div>
-      <div class="install-step">
-        <span class="install-step-num">2</span>
+      <div class="kk-step">
+        <span class="kk-num">2</span>
         <div>
-          <div class="install-step-title">Click "New Extension"</div>
-          <div class="install-step-desc">This opens a form for adding a custom extension.</div>
+          <div class="kk-st">Click "New Extension"</div>
+          <div class="kk-sd">This opens a form for adding a custom extension.</div>
         </div>
       </div>
-      <div class="install-step">
-        <span class="install-step-num">3</span>
+      <div class="kk-step">
+        <span class="kk-num">3</span>
         <div>
-          <div class="install-step-title">Fill in the details</div>
-          <div class="install-step-desc">
-            <strong>Name:</strong> POS Terminal (or anything recognizable)<br>
-            <strong>Endpoint:</strong> the link below — copy it exactly
-          </div>
-          <div class="install-link-row">
-            <input type="text" class="install-link-input" id="installLinkInput" readonly>
-            <button type="button" class="install-copy-btn" id="installCopyBtn">Copy Link</button>
-          </div>
+          <div class="kk-st">Fill in the details</div>
+          <div class="kk-sd"><b>Name:</b> POS Terminal (or anything recognizable)<br> <b>Endpoint:</b> the link below — copy it exactly</div>
+          <div class="kk-linkrow"><input type="text" class="kk-link" id="installLinkInput" readonly><button type="button" class="kk-copy" id="installCopyBtn">Copy Link</button></div>
         </div>
       </div>
-      <div class="install-step">
-        <span class="install-step-num">4</span>
+      <div class="kk-step">
+        <span class="kk-num">4</span>
         <div>
-          <div class="install-step-title">Set the Placement</div>
-          <div class="install-step-desc">Manager will show a dropdown of valid pages (e.g. Sales Invoices or a Point of Sale area) — pick wherever you want this terminal's iframe to appear, then Save. It'll load right away — no sign-up or account needed.</div>
+          <div class="kk-st">Set the Placement</div>
+          <div class="kk-sd">Manager will show a dropdown of valid pages (e.g. Sales Invoices or a Point of Sale area) — pick wherever you want this terminal's iframe to appear, then Save. It'll load right away — no sign-up or account needed.</div>
         </div>
       </div>
     </div>
-
-    <div class="install-footer">
-      Need help? <a href="https://wa.me/923458696636?text=Hi%20KSL%2C%20I%20need%20help%20installing%20the%20POS%20Terminal%20extension." target="_blank" rel="noopener">Message us on WhatsApp</a> · <a href="https://kslsolutions.net/" target="_blank" rel="noopener">kslsolutions.net</a>
+    <div class="kk-acts">
+      <a class="kk-btn primary" href="https://wa.me/923458696636?text=Hi%20KSL%2C%20I%20need%20help%20installing%20the%20POS%20Terminal%20extension." target="_blank" rel="noopener"><svg class="kk-ico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1a14 14 0 0 1-1.5-.5c-2.6-1.1-4.3-3.7-4.5-3.9-.1-.2-1-1.4-1-2.6s.6-1.8.9-2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.2.1.3 0 .5l-.3.5c-.1.2-.3.3-.1.6.2.3.7 1.1 1.5 1.8 1 .9 1.9 1.2 2.2 1.3.2.1.4.1.6-.1l.9-1c.2-.2.4-.2.6-.1l2 1c.2.1.4.2.4.3 0 .2 0 .7-.2 1.2z"/></svg>Help on WhatsApp</a>
+      <a class="kk-btn" href="https://kslsolutions.net/" target="_blank" rel="noopener"><svg class="kk-ico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.9 9h-3a15.6 15.6 0 0 0-1.2-5.5A8 8 0 0 1 19.9 11zM12 4c.9 1.2 1.9 3.5 2.1 7H9.9C10.1 7.5 11.1 5.2 12 4zM4.1 13h3c.2 2.1.6 4 1.2 5.5A8 8 0 0 1 4.1 13zm3-2h-3a8 8 0 0 1 4.2-5.5A15.6 15.6 0 0 0 7.1 11zM12 20c-.9-1.2-1.9-3.5-2.1-7h4.2c-.2 3.5-1.2 5.8-2.1 7zm4.2-1.5c.6-1.5 1-3.4 1.2-5.5h3a8 8 0 0 1-4.2 5.5z"/></svg>Visit kslsolutions.net</a>
     </div>
+    </div>
+    <div class="kk-legal"><span>Free Manager.io extension by KSL Solutions</span><a href="https://kslsolutions.net/privacy.html" target="_blank" rel="noopener"><svg class="kk-ico" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3z"/></svg> Privacy</a><span>© KSL Solutions</span></div>
   </div>
 </div>
 
@@ -1291,11 +1327,11 @@ tr.over-row td{background:rgba(239,68,68,.04) !important}
     </div>
     <div class="app-title">
       <div class="app-name">POS Terminal</div>
-      <div class="app-sub">for Manager.io · v2.6</div>
+      <div class="app-sub">for Manager.io · v2.7</div>
     </div>
   </div>
   <div class="app-badges">
-    <span class="app-badge b-blue">V2.6</span>
+    <span class="app-badge b-blue">V2.7</span>
     <span class="app-badge b-green">
       <svg class="b-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 12a9 9 0 1 1-3.8-7.4"/><polyline points="21 3 21 9 15 9"/>
@@ -1377,12 +1413,12 @@ tr.over-row td{background:rgba(239,68,68,.04) !important}
     <div class="hire-contact">
       <div class="hire-contact-label">🌐 Learn more &amp; get in touch</div>
       <p>Visit our website to see our work, explore our services, and reach out through our contact form. We typically reply within one business day — no commitment.</p>
-      <a href="https://ksl1816.github.io/ksl-solution-site/" target="_blank" rel="noopener" class="hire-cta">🌐 Visit Our Website →</a>
+      <a href="https://kslsolutions.net/" target="_blank" rel="noopener" class="hire-cta">🌐 Visit Our Website →</a>
     </div>
 
     <div class="hire-footer">
       <span>Free tool · Paid custom development</span>
-      <span style="font-family:'IBM Plex Mono',monospace">v2.6</span>
+      <span style="font-family:'IBM Plex Mono',monospace">v2.7</span>
     </div>
   </div>
 </div>
@@ -1443,7 +1479,7 @@ tr.over-row td{background:rgba(239,68,68,.04) !important}
 <div class="modal-overlay" id="guide-modal" data-close="closeGuideModal">
   <div class="modal-content guide-modal-content">
     <div class="modal-header">
-      <span class="modal-title">❓ POS User Guide <span style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v2.6</span></span>
+      <span class="modal-title">❓ POS User Guide <span style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v2.7</span></span>
       <button class="modal-close" onclick="closeGuideModal()">×</button>
     </div>
     <div class="guide-body">
@@ -1611,7 +1647,7 @@ tr.over-row td{background:rgba(239,68,68,.04) !important}
    is running a cached or outdated copy of this file — hard refresh
    (Ctrl+Shift+R / Cmd+Shift+R) or redeploy, this is not a code bug.
 ══════════════════════════════════════════════════════ */
-debugLog('info', '🔧 POS build v2.6 — if you do not see this exact line first, you are running an old cached file.');
+debugLog('info', '🔧 POS build v2.7 — if you do not see this exact line first, you are running an old cached file.');
 
 /* ══════════════════════════════════════════════════════
    Capture managerAppContext from parent
