@@ -1,4 +1,4 @@
-# POS extension for Manager — User Guide (v2.6)
+# POS extension for Manager — User Guide (v2.7)
 
 This guide covers everyday use of the extension, in the order you'd actually touch things during a shift. It describes only what the extension actually does — nothing here is aspirational or simplified for effect.
 
