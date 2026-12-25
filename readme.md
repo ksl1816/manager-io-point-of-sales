@@ -4,7 +4,7 @@
 >
 > The jsPDF library is bundled inline, so PDF generation works fully offline. The only thing loaded from the network is web fonts (Google Fonts), which degrade gracefully to system fonts when offline — so the extension is *nearly* self-contained rather than 100% air-gapped.
 
-**Current version: v2.7**
+**Current version: v2.8**
 
 This README is written to match exactly what the current `index.html` does — every API endpoint it calls, every assumption it makes, and every known limitation — so there's a clear, honest record of the extension's behavior before you put it in front of real transactions.
 
@@ -17,6 +17,7 @@ This README is written to match exactly what the current `index.html` does — e
 - **Sells inventory *and* non-inventory items** — non-inventory items (services, fees, etc.) are loaded, searchable, and sellable alongside stocked items; the Quick Add modal has an Inventory / Non-Inventory toggle so you can create either on the fly
 - **Quick Add — split-panel layout** — the Current Sale panel is divided into a left Quick Add catalog (tabbed Inventory / Non-Inventory, tap-to-add, full vertical scroll, not capped at a handful of items) and the actual cart on the right, so both get real usable space instead of one squeezing the other
 - **Cart management** — adjust **quantity**, **unit price**, or the **line Total** directly (editing Total works backwards to recalculate Qty from the existing price, rounded to 2 decimal places), remove lines, clear cart
+- **Tax codes on POS sales** — when the business has tax codes, each cart line has a Tax box that starts with the item's own default tax code and can be changed per line. Cart prices are before tax; the summary, receipt and PDF show Subtotal, each tax and the Total, and the invoice is saved with the tax code on each line. Returns use the same tax code as the invoice line. Businesses without tax codes see no change
 - **Customer selection** — search and pick a customer, or fall back to an auto-detected default POS/walk-in customer (code `999` or named "POS")
 - **Payment method selection** — pulls all Cash & Bank accounts, sorts cash accounts first, and defaults to a cash account
 - **Auto-generated invoice reference** — timestamp-based reference number (`POS-YYMMDD-HHMMSS`) applied per sale
@@ -100,7 +101,7 @@ Once installed inside Manager.io:
 
 ### API endpoints used (reads)
 
-`/api4/inventory-item-batch`, `/api4/non-inventory-item-batch`, `/api4/customer-batch`, `/api4/bank-or-cash-account-batch`, `/api4/sales-invoice-batch`, `/api4/purchase-invoice-batch`, `/api4/receipt-batch`, `/api4/credit-note-batch`, `/api4/journal-entry-batch`, `/api4/payment-batch`, `/api4/business-details`, `/api4/balance-sheet-account-batch`, `/api4/control-account-batch`, `/api4/text-custom-field-batch`, plus starting balances, debit notes, and inventory write-offs (used only for computing on-hand stock quantities).
+`/api4/inventory-item-batch`, `/api4/non-inventory-item-batch`, `/api4/customer-batch`, `/api4/bank-or-cash-account-batch`, `/api4/sales-invoice-batch`, `/api4/purchase-invoice-batch`, `/api4/receipt-batch`, `/api4/credit-note-batch`, `/api4/journal-entry-batch`, `/api4/payment-batch`, `/api4/business-details`, `/api4/balance-sheet-account-batch`, `/api4/control-account-batch`, `/api4/text-custom-field-batch`, `/api4/tax-code-batch`, plus starting balances, debit notes, and inventory write-offs (used only for computing on-hand stock quantities; journal entries are also used for this).
 
 ### API endpoints used (writes)
 
@@ -132,7 +133,7 @@ These are the specific places where the extension makes a judgment call or a fal
 
 ## ⚠️ Known Limitations
 
-- Tax rates (e.g. VAT, WHT) are not yet applied to POS sales
+- Cart prices are always entered before tax (tax is added on top). Withholding tax and invoice-level discounts are not handled by the POS
 - Displayed available stock quantity may not always match Manager's own item balance for complex scenarios
 - No dedicated barcode field/setup guidance yet for physical barcode scanners (the barcode input works but some scanners may need configuration)
 - Inventory kits are not yet sellable through the POS (non-inventory items now are)
@@ -158,6 +159,15 @@ This extension was built using the **[Manager.io Developer Toolkit](https://gith
 ---
 
 ## 📝 Changelog
+
+### v2.8 — 2026-12-25
+Two requests from the Manager forum (thanks Mohamed.Yassin):
+- **Stock now counts journal entries.** The Stock figure in the cart now includes inventory items moved by journal entries (for example moving manufactured goods from production in progress to finished goods). Same rule as Manager: only journal entries with the Qty column switched on are counted; a debit line adds stock and a credit line removes it. Before this, such stock was missing from the POS.
+- **Tax on POS sales.** If your business has tax codes, each cart line now has a Tax box (filled from the item's default tax code, changeable per line). Prices stay before tax. The summary, printed receipt and PDF show Subtotal, each tax and the Total, and the tax code is saved on each invoice line. Record Payment uses the total with tax.
+- **Totals with tax everywhere.** Total / Due / Credit in the Day Register, History, Returns and Apply Credit now include line tax, so invoices with tax codes (made in the POS or in Manager) show the right balance. Sales Analysis revenue stays before tax.
+- **Returns keep the tax.** A return (credit note) now carries the same tax code as the invoice line and the same "amounts include tax" setting as the invoice.
+- **Edit invoice:** a new line added while editing gets the item's default tax code.
+- If your business has no tax codes, nothing changes on screen or in what is saved.
 
 ### v2.7 — 2026-12-15 (design only)
 - **New look for the opening page:** when the link is opened outside Manager.io (in a normal browser tab), the install steps now use the KSL Solutions standard design. The steps, the Copy Link button and the WhatsApp help are the same. Nothing changes inside Manager.io.

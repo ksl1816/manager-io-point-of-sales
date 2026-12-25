@@ -795,6 +795,18 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
   min-height:36px;
 }
 .price-input{width:82px}
+.tax-select{
+  width:84px;min-height:36px;padding:4px 4px;
+  background:var(--input-bg);border:1px solid var(--input-border);border-radius:6px;
+  color:var(--text);font:500 11px/1.2 'IBM Plex Sans';
+}
+/* With the Tax column, tighten cell padding so the row still fits without sideways scroll */
+.cart-table.has-tax th,.cart-table.has-tax td{padding-left:4px;padding-right:4px}
+.cart-table.has-tax .qty-input,.cart-table.has-tax .price-input,.cart-table.has-tax .total-input{padding-left:5px;padding-right:5px}
+.cart-table.has-tax .qty-input{width:56px}
+.cart-table.has-tax .price-input{width:74px}
+.cart-table.has-tax .total-input{width:88px}
+.tax-select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
 .total-input{width:90px;color:var(--success);font-weight:700}
 .qty-input:focus,.price-input:focus,.total-input:focus{
   outline:none;border-color:var(--accent);
@@ -1327,11 +1339,11 @@ tr.over-row td{background:rgba(239,68,68,.04) !important}
     </div>
     <div class="app-title">
       <div class="app-name">POS Terminal</div>
-      <div class="app-sub">for Manager.io · v2.7</div>
+      <div class="app-sub">for Manager.io · v2.8</div>
     </div>
   </div>
   <div class="app-badges">
-    <span class="app-badge b-blue">V2.7</span>
+    <span class="app-badge b-blue">V2.8</span>
     <span class="app-badge b-green">
       <svg class="b-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M21 12a9 9 0 1 1-3.8-7.4"/><polyline points="21 3 21 9 15 9"/>
@@ -1418,7 +1430,7 @@ tr.over-row td{background:rgba(239,68,68,.04) !important}
 
     <div class="hire-footer">
       <span>Free tool · Paid custom development</span>
-      <span style="font-family:'IBM Plex Mono',monospace">v2.7</span>
+      <span style="font-family:'IBM Plex Mono',monospace">v2.8</span>
     </div>
   </div>
 </div>
@@ -1479,7 +1491,7 @@ tr.over-row td{background:rgba(239,68,68,.04) !important}
 <div class="modal-overlay" id="guide-modal" data-close="closeGuideModal">
   <div class="modal-content guide-modal-content">
     <div class="modal-header">
-      <span class="modal-title">❓ POS User Guide <span style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v2.7</span></span>
+      <span class="modal-title">❓ POS User Guide <span style="font:600 11px 'IBM Plex Mono',monospace;color:var(--text-mute)">v2.8</span></span>
       <button class="modal-close" onclick="closeGuideModal()">×</button>
     </div>
     <div class="guide-body">
@@ -1495,6 +1507,7 @@ tr.over-row td{background:rgba(239,68,68,.04) !important}
       <h3>2. Making a sale</h3>
       <p><strong>Add items</strong> three ways: scan/type a barcode or code and press Enter; type to search and pick from the dropdown; or tap a tile in the <strong>Quick Add</strong> panel (Inventory / Non-Inventory tabs). An unrecognized code prompts you to create the item on the spot.</p>
       <p><strong>Edit the cart</strong>: change <strong>Qty</strong>, <strong>Price</strong> (this sale only), or type a line <strong>Total</strong> to back-calculate Qty. Remove a line with ×, or <strong>Clear</strong> the cart.</p>
+      <p><strong>Tax</strong>: if your business has tax codes, each cart line has a <strong>Tax</strong> box. It starts with the item's default tax code (set on the item in Manager System) and can be changed per line. Prices are before tax; the summary and receipt show Subtotal, each tax and the Total. Returns use the same tax code as the invoice line.</p>
       <p>Pick a customer (or leave it on the walk-in default), choose a payment method (cash accounts listed first), optionally type a walk-in name/phone, then click <strong>Complete Sale</strong>. A reference (<code>POS-YYMMDD-HHMMSS</code>) is generated automatically.</p>
 
       <h3>3. The receipt screen</h3>
@@ -1534,7 +1547,7 @@ tr.over-row td{background:rgba(239,68,68,.04) !important}
         <li><strong>Accounts Receivable resolution.</strong> The extension resolves the AR control account (customer's own → existing receipts → the flagged AR account). There is <strong>no hardcoded fallback</strong>: if it can't be resolved, the transaction is stopped with an error rather than posting to a guessed account. To fix that, post one transaction manually in Manager.io first — open a Sales Invoice and use its <strong>Copy to → New Receipt</strong> button — which records the correct Accounts Receivable account; the extension then reuses that account for subsequent transactions.</li>
         <li><strong>Return-quantity tracking</strong> assumes Credit Notes made outside this extension also set the invoice reference; if not, "already returned" may undercount for those.</li>
         <li><strong>Credit/Due</strong> nets Receipts, Credit Notes, Journal Entries, and refund Payments read live from Manager; money moved some other way won't show.</li>
-        <li><strong>Stock quantities</strong> are computed from transaction history — a strong indicator, not a guaranteed audit figure.</li>
+        <li><strong>Stock quantities</strong> are computed from transaction history (including journal entries with an item and qty) — a strong indicator, not a guaranteed audit figure.</li>
         <li><strong>Non-Latin names in PDF receipts</strong> — Urdu/Arabic (and other non-Latin) names may not render in the generated PDF and can come out blank or as isolated, unjoined characters. Treat this as a known limitation and check such names on the printed/thermal receipt instead.</li>
       </ul>
       <p style="color:var(--text-dim);font-size:11px">Always verify against your official Manager.io reports before relying on these for accounting. This is a free, independent, community-built tool — not affiliated with or endorsed by Manager.io.</p>
@@ -1647,7 +1660,7 @@ tr.over-row td{background:rgba(239,68,68,.04) !important}
    is running a cached or outdated copy of this file — hard refresh
    (Ctrl+Shift+R / Cmd+Shift+R) or redeploy, this is not a code bug.
 ══════════════════════════════════════════════════════ */
-debugLog('info', '🔧 POS build v2.7 — if you do not see this exact line first, you are running an old cached file.');
+debugLog('info', '🔧 POS build v2.8 — if you do not see this exact line first, you are running an old cached file.');
 
 /* ══════════════════════════════════════════════════════
    Capture managerAppContext from parent
@@ -1897,6 +1910,7 @@ async function computeQtyOwned(onProgress) {
   const salesInvoices    = await fetchSource('/api4/sales-invoice-batch', 'Sales invoices');
   const creditNotes      = await fetchSource('/api4/credit-note-batch', 'Credit notes');
   const writeOffs        = await fetchSource('/api4/inventory-write-off-batch', 'Write-offs');
+  const journalEntries   = await fetchSource('/api4/journal-entry-batch', 'Journal entries');
 
   const microMap = Object.create(null);
   const addMicro = (k, qty) => { if (!k) return; const n = Number(qty); if (!n) return; microMap[k] = (microMap[k] || 0) + Math.round(n * SCALE); };
@@ -1913,6 +1927,25 @@ async function computeQtyOwned(onProgress) {
   await chunkProcess(salesInvoices, rec => { const lines = rec.item?.lines; if (!lines) return; for (let i = 0; i < lines.length; i++) { const ln = lines[i]; if (ln.item) subMicro(ln.item, ln.qty); } });
   await chunkProcess(creditNotes, rec => { const lines = rec.item?.lines; if (!lines) return; for (let i = 0; i < lines.length; i++) { const ln = lines[i]; if (ln.item) addMicro(ln.item, ln.qty); } });
   await chunkProcess(writeOffs, rec => { const items = rec.item?.items; if (!items) return; for (let i = 0; i < items.length; i++) { const e = items[i]; if (e.inventoryItem) subMicro(e.inventoryItem, e.qty); } });
+  // Journal entries (e.g. moving manufactured goods from production in
+  // progress into finished goods). Same rule as Manager: the Qty column only
+  // counts when it is switched on for that journal entry, and the qty moves
+  // in the direction of the line — a debit line adds stock, a credit line
+  // removes it. A line with no amount keeps the qty as entered. Only
+  // inventory items are counted (non-inventory items carry no stock).
+  const inventoryKeys = new Set(state.items.filter(r => r.posType === 'inventory').map(r => r.key));
+  await chunkProcess(journalEntries, rec => {
+    const je = rec.item; if (!je || !je.quantityColumn) return;
+    const lines = je.lines; if (!lines) return;
+    for (let i = 0; i < lines.length; i++) {
+      const ln = lines[i]; if (!ln || !ln.item || !inventoryKeys.has(ln.item)) continue;
+      const qty = Math.abs(Number(ln.qty) || 0); if (!qty) continue;
+      const amount = (Number(ln.debit) || 0) - (Number(ln.credit) || 0);
+      if (amount < 0) subMicro(ln.item, qty);
+      else if (amount > 0) addMicro(ln.item, qty);
+      else addMicro(ln.item, Number(ln.qty));
+    }
+  });
 
   const qtyMap = Object.create(null);
   for (const k in microMap) qtyMap[k] = microMap[k] / SCALE;
@@ -1930,6 +1963,8 @@ const state = {
   itemIndex: [], itemByCodeExact: new Map(),
   lastSubmittedSale: null, // for receipt printing
   paymentAccounts: [], selectedPaymentAccount: null,
+  taxCodes: [],                      // active tax codes offered in the cart
+  taxCodeMap: Object.create(null),   // every tax code by key (old invoices may use inactive ones)
 };
 
 /* ══════════════════════════════════════════════════════
@@ -1975,7 +2010,7 @@ async function loadAllRecords() {
     bar.style.width = '5%';
     let itemsDone = false, custsDone = false;
 
-    const [items, nonInventoryItems, customers, paymentAccounts] = await Promise.all([
+    const [items, nonInventoryItems, customers, paymentAccounts, taxCodes] = await Promise.all([
       getBatchInventoryItem((loaded, total, page) => {
         status.textContent = `Items · pg ${page} · ${loaded.toLocaleString()} loaded`;
         if (total) bar.style.width = Math.min(20, Math.round(loaded/total*20)) + '%';
@@ -1989,6 +2024,10 @@ async function loadAllRecords() {
       }).then(r => { custsDone = true; return r; }),
       getBatchEndpoint('/api4/bank-or-cash-account-batch', () => {}).catch(e => {
         debugLog('fail', 'Payment accounts fetch failed: ' + e.message);
+        return [];
+      }),
+      getBatchEndpoint('/api4/tax-code-batch', () => {}).catch(e => {
+        debugLog('fail', 'Tax codes fetch failed: ' + e.message);
         return [];
       }),
     ]);
@@ -2009,6 +2048,11 @@ async function loadAllRecords() {
     state.items = [...items, ...nonInventoryItems]; state.customers = customers;
     // Inactive Cash & Bank accounts shouldn't be offered as a payment method.
     state.paymentAccounts = (paymentAccounts || []).filter(a => !a.item?.inactive);
+    // Tax codes — if the business has none, the cart looks exactly as before.
+    state.taxCodeMap = Object.create(null);
+    for (const t of (taxCodes || [])) if (t && t.key) state.taxCodeMap[t.key] = t.item || {};
+    state.taxCodes = (taxCodes || []).filter(t => t && t.key && !t.item?.inactive)
+      .sort((a, b) => taxCodeName(a.key).localeCompare(taxCodeName(b.key)));
     getBusinessDetails().catch(() => {}); // don't block startup on this — used for business name/address on receipts
     status.textContent = `Indexing ${items.length.toLocaleString()} items…`;
     bar.style.width = '38%';
@@ -2053,6 +2097,50 @@ async function loadAllRecords() {
 const fmt = v => (Number(v) || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const fmtQty = v => (Number(v) || 0).toLocaleString(undefined, { maximumFractionDigits: 4 });
 const todayISO = () => new Date().toISOString().slice(0, 10);
+
+/* ══════════════════════════════════════════════════════
+   Tax — worked out the same way as Manager: per line, each rate
+   rounded on its own line (2 decimals, half away from zero).
+   Only "custom rate" tax codes add tax to the total; zero-rate,
+   100%-of-line and reverse-charged codes add nothing on top.
+══════════════════════════════════════════════════════ */
+function round2(n) {
+  const v = Number(n) || 0;
+  return Math.sign(v) * Math.round((Math.abs(v) + Number.EPSILON) * 100) / 100;
+}
+function taxCodeName(key) {
+  const t = state.taxCodeMap[key];
+  return t ? (t.label || t.name || 'Tax') : '';
+}
+function taxCodeRates(key) {
+  const t = key ? state.taxCodeMap[key] : null;
+  if (!t || t.reverseCharged) return [];
+  if (!(t.taxRate === 2 || t.taxRate === 'CustomRate')) return [];
+  if (t.type === 1 || t.type === 'MultipleRates') return (t.components || []).map(c => Number(c.componentRate) || 0).filter(r => r);
+  const r = Number(t.rate) || 0;
+  return r ? [r] : [];
+}
+// Tax on one line. net = qty x price. When the document's amounts include
+// tax, this is the tax already inside net (the total does not change).
+function lineTaxAmount(net, taxCodeKey, amountsIncludeTax) {
+  const rates = taxCodeRates(taxCodeKey);
+  if (!rates.length) return 0;
+  const base = round2(net);
+  if (amountsIncludeTax) {
+    const sum = rates.reduce((a, b) => a + b, 0);
+    return rates.reduce((s, r) => s + round2(base / (100 + sum) * r), 0);
+  }
+  return rates.reduce((s, r) => s + round2(base / 100 * r), 0);
+}
+function docLinesTotal(lines, amountsIncludeTax) {
+  let s = 0;
+  for (const l of lines) {
+    const net = (Number(l.qty) || 0) * (Number(l.salesUnitPrice ?? l.unitPrice) || 0);
+    s += net;
+    if (!amountsIncludeTax) s += lineTaxAmount(net, l.taxCode, false);
+  }
+  return s;
+}
 
 function escapeHtml(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[c]);
@@ -2162,6 +2250,10 @@ function invDate(r)       { return (r?.item?.issueDate || r?.issueDate || '').sl
 function invCustomerKey(r){ return r?.item?.customer || r?.customer || ''; }
 function invLines(r)      { return r?.item?.lines || r?.lines || []; }
 function invTotal(r) {
+  // Includes tax from each line's tax code, so Due / Credit match Manager.
+  return docLinesTotal(invLines(r), !!(r?.item?.amountsIncludeTax ?? r?.amountsIncludeTax));
+}
+function invNetTotal(r) {
   return invLines(r).reduce((s, l) => s + (Number(l.qty) || 0) * (Number(l.salesUnitPrice ?? l.unitPrice) || 0), 0);
 }
 function customerNameByKey(key) {
@@ -2872,7 +2964,9 @@ async function submitEditSalesInvoice(key) {
     if (row.dataset.idx === 'new') {
       // Brand-new line added via the item search — no original line to
       // preserve fields from, just the item key stashed on the row itself.
-      return { lineNumber: i + 1, item: row.dataset.item, qty, salesUnitPrice };
+      const rec = state.items.find(r => r.key === row.dataset.item);
+      const taxCode = defaultTaxCodeOf(rec);
+      return { lineNumber: i + 1, item: row.dataset.item, qty, salesUnitPrice, ...(taxCode ? { taxCode } : {}) };
     }
     // Use the ORIGINAL line index stored in data-idx, not this row's current
     // position — removing an earlier row shifts every later row up, so the
@@ -2909,7 +3003,7 @@ function cnRef(cn)  { return cn?.item?.reference || cn?.reference || cn?.key || 
 function cnDate(cn) { return (cn?.item?.issueDate || cn?.issueDate || '').slice(0, 10); }
 function cnCustomerKey(cn) { return cn?.item?.customer || cn?.customer || ''; }
 function cnTotal(cn) {
-  return cnLines(cn).reduce((s, l) => s + (Number(l.qty) || 0) * (Number(l.salesUnitPrice ?? l.unitPrice) || 0), 0);
+  return docLinesTotal(cnLines(cn), !!(cn?.item?.amountsIncludeTax ?? cn?.amountsIncludeTax));
 }
 // Best-effort reference lookup for the invoice a credit note was issued
 // against — checked across whatever invoice lists are already cached
@@ -2959,7 +3053,7 @@ async function openSaleReturnModal(invoiceKey) {
     const returned = alreadyReturnedQty(invoiceKey, l.item, creditNotes);
     const remaining = Math.max(0, orig - returned);
     return `
-      <tr data-item="${l.item}" data-price="${Number(l.salesUnitPrice ?? l.unitPrice) || 0}" data-remaining="${remaining}">
+      <tr data-item="${l.item}" data-price="${Number(l.salesUnitPrice ?? l.unitPrice) || 0}" data-tax="${escapeHtml(l.taxCode || '')}" data-remaining="${remaining}">
         <td>${escapeHtml(itemNameByKey(l.item))}</td>
         <td style="text-align:right">${fmtQty(orig)}</td>
         <td style="text-align:right">${fmtQty(returned)}</td>
@@ -2996,7 +3090,7 @@ async function submitSaleReturn(invoiceKey) {
   const rows = [...document.querySelectorAll('#return-lines tr[data-item]')];
   const returnLines = rows.map((row, i) => {
     const qty = Number(row.querySelector('.return-qty')?.value) || 0;
-    return { item: row.dataset.item, price: Number(row.dataset.price) || 0, qty };
+    return { item: row.dataset.item, price: Number(row.dataset.price) || 0, taxCode: row.dataset.tax || null, qty };
   }).filter(l => l.qty > 0);
 
   if (!returnLines.length) { resultEl.textContent = 'Enter a return quantity for at least one line.'; return; }
@@ -3017,11 +3111,13 @@ async function submitSaleReturn(invoiceKey) {
         item: l.item,
         qty: l.qty,
         salesUnitPrice: l.price,
+        ...(l.taxCode ? { taxCode: l.taxCode } : {}), // same tax code as the invoice line
       })),
       hasLineNumber: false,
       hasLineDescription: false,
       discount: false,
-      amountsIncludeTax: false,
+      // Same as the invoice, so the returned amount matches what was charged.
+      amountsIncludeTax: !!((rec.item || rec).amountsIncludeTax),
     }
   };
 
@@ -3427,7 +3523,7 @@ async function renderAnalysisModalBody(skipFetch) {
     return (!from || d >= from) && (!to || d <= to);
   });
 
-  const totalRevenue = filtered.reduce((s, r) => s + invTotal(r), 0);
+  const totalRevenue = filtered.reduce((s, r) => s + invNetTotal(r), 0); // revenue before tax
   const totalQty = filtered.reduce((s, r) => s + invLines(r).reduce((ss, l) => ss + (Number(l.qty) || 0), 0), 0);
   const invoiceCount = filtered.length;
   const avgSale = invoiceCount ? totalRevenue / invoiceCount : 0;
@@ -3453,7 +3549,7 @@ async function renderAnalysisModalBody(skipFetch) {
   for (const r of filtered) {
     const d = invDate(r);
     const cur = dayAgg.get(d) || { revenue: 0, count: 0 };
-    cur.revenue += invTotal(r); cur.count += 1;
+    cur.revenue += invNetTotal(r); cur.count += 1;
     dayAgg.set(d, cur);
   }
   const days = [...dayAgg.entries()].sort((a, b) => b[0].localeCompare(a[0]));
@@ -3752,12 +3848,27 @@ function addItemToCartByRecord(rec) {
       defaultPrice: rec.item?.hasDefaultSalesUnitPrice ? (rec.item.defaultSalesUnitPrice || 0) : 0,
       description: rec.item?.hasDefaultLineDescription ? (rec.item.defaultLineDescription || '') : '',
       qtyOwned: (state.qtyOwned && key in state.qtyOwned) ? state.qtyOwned[key] : null,
+      taxCode: defaultTaxCodeOf(rec),
     };
     state.cart.push(line);
     appendCartRow(line);
   }
   renderSummary();
   return true;
+}
+
+// The item's own default tax code (set on the item in Manager), if any.
+function defaultTaxCodeOf(rec) {
+  const k = rec?.item?.hasDefaultTaxCode ? rec.item.defaultTaxCode : null;
+  return k && state.taxCodeMap[k] ? k : null;
+}
+
+function updateCartTaxCode(key, taxCode) {
+  const line = state.cart.find(l => l.key === key);
+  if (!line) return;
+  line.taxCode = taxCode && state.taxCodeMap[taxCode] ? taxCode : null;
+  updateCartRowDOM(line, false);
+  renderSummary();
 }
 
 function addItemToCart(barcode) {
@@ -3872,7 +3983,8 @@ async function submitSale() {
           item: l.key,
           lineDescription: l.description || '',
           qty: Number(l.qty) || 0,
-          salesUnitPrice: Number(l.unitPrice) || 0
+          salesUnitPrice: Number(l.unitPrice) || 0,
+          ...(l.taxCode ? { taxCode: l.taxCode } : {})
         })),
         automaticReference: false,
         hasLineNumber: false,
@@ -3898,7 +4010,8 @@ async function submitSale() {
       : (customer.name || custName || 'Walk-in Customer');
 
     const paymentAccount = state.selectedPaymentAccount;
-    const saleTotal = cartTotal();
+    const saleTotals = cartTotals();
+    const saleTotal = saleTotals.total;
 
     // Save for receipt printing
     state.lastSubmittedSale = {
@@ -3920,6 +4033,8 @@ async function submitSale() {
         price: Number(l.unitPrice) || 0,
         total: (Number(l.qty) || 0) * (Number(l.unitPrice) || 0)
       })),
+      subtotal: saleTotals.net,
+      taxes: saleTotals.taxes, // [{ name, amount }] — empty when no tax
       total: saleTotal,
       totalQty: cartQty(),
     };
@@ -4576,6 +4691,9 @@ function buildThermalReceiptHTML(sale) {
       </table>
       <div style="border-top:2px solid #000;margin-top:1.5mm;padding-top:1.5mm">
         <div style="display:flex;justify-content:space-between;font-size:10px"><span>Total Qty:</span><span style="font-weight:700">${fmtQty(sale.totalQty)}</span></div>
+        ${(sale.taxes || []).length ? `
+        <div style="display:flex;justify-content:space-between;font-size:10px;margin-top:1mm"><span>Subtotal:</span><span>${fmt(sale.subtotal)}</span></div>
+        ${sale.taxes.map(t => `<div style="display:flex;justify-content:space-between;font-size:10px"><span>${escapeHtml(t.name)}:</span><span>${fmt(t.amount)}</span></div>`).join('')}` : ''}
         <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-top:1mm"><span>TOTAL:</span><span>${fmt(sale.total)}</span></div>
         ${sale.appliedCredit > 0 ? `
         <div style="display:flex;justify-content:space-between;font-size:10px;margin-top:1mm"><span>Credit Applied:</span><span>−${fmt(sale.appliedCredit)}</span></div>
@@ -4682,7 +4800,8 @@ async function buildAndSaveReceiptPDF(sale) {
     ? Math.ceil(state.businessDetails.address.length / 30) : 0;
   const estimatedHeightMM = 66 + addrLineCount * 3.5 + (sale.custPhone ? 4.5 : 0)
     + sale.lines.length * 6 + (sale.appliedCredit > 0 ? 10 : 0)
-    + (sale.payment && sale.payment.tendered > 0 ? 13 : 0);
+    + (sale.payment && sale.payment.tendered > 0 ? 13 : 0)
+    + ((sale.taxes || []).length ? 4 + sale.taxes.length * 4 : 0);
 
   const doc = new jsPDF({ unit: 'mm', format: [pageWidthMM, estimatedHeightMM] });
   const urduReady = await ensureUrduFont(doc);
@@ -4759,6 +4878,10 @@ async function buildAndSaveReceiptPDF(sale) {
 
   y += 1; hr(false); y += 4;
   row('Total Qty:', fmtQty(sale.totalQty), 8, true); y += 4.5;
+  if ((sale.taxes || []).length) {
+    row('Subtotal:', fmt(sale.subtotal), 8); y += 4;
+    for (const t of sale.taxes) { row(t.name + ':', fmt(t.amount), 8); y += 4; }
+  }
   row('TOTAL:', fmt(sale.total), 11, true); y += 5;
 
   if (sale.appliedCredit > 0) {
@@ -4901,14 +5024,21 @@ async function doSubmitNewItem(addToCart) {
 /* ══════════════════════════════════════════════════════
    Totals
 ══════════════════════════════════════════════════════ */
-function cartTotal() {
-  let s = 0;
+// Cart prices are before tax (amountsIncludeTax: false on the invoice).
+function cartTotals() {
+  let net = 0, tax = 0;
+  const byCode = new Map(); // tax code key -> tax amount
   for (let i = 0; i < state.cart.length; i++) {
     const l = state.cart[i];
-    s += (Number(l.qty) || 0) * (Number(l.unitPrice) || 0);
+    const lineNet = (Number(l.qty) || 0) * (Number(l.unitPrice) || 0);
+    net += lineNet;
+    const t = lineTaxAmount(lineNet, l.taxCode, false);
+    if (t) { tax += t; byCode.set(l.taxCode, (byCode.get(l.taxCode) || 0) + t); }
   }
-  return s;
+  const taxes = [...byCode.entries()].map(([k, amount]) => ({ name: taxCodeName(k), amount }));
+  return { net, tax, total: net + tax, taxes };
 }
+function cartTotal() { return cartTotals().total; }
 function cartQty() {
   let s = 0;
   for (let i = 0; i < state.cart.length; i++) s += (Number(state.cart[i].qty) || 0);
@@ -5049,6 +5179,8 @@ function render() {
           <div class="summary">
             <div class="summary-row"><span>Items</span><span class="v" id="sum-lines">0</span></div>
             <div class="summary-row"><span>Total Quantity</span><span class="v" id="sum-qty">0</span></div>
+            <div class="summary-row" id="sum-subtotal-row" style="display:none"><span>Subtotal</span><span class="v" id="sum-subtotal">0.00</span></div>
+            <div class="summary-row" id="sum-tax-row" style="display:none"><span>Tax</span><span class="v" id="sum-tax">0.00</span></div>
             <div class="summary-row grand"><span class="l">Total</span><span class="v" id="sum-total">0.00</span></div>
           </div>
 
@@ -5099,7 +5231,7 @@ function ensureCartTable() {
   let tbody = wrap.querySelector('tbody');
   if (!tbody) {
     wrap.innerHTML = `
-      <table class="cart-table">
+      <table class="cart-table${state.taxCodes.length ? ' has-tax' : ''}">
         <thead>
           <tr>
             <th style="width:70px">Code</th>
@@ -5108,6 +5240,7 @@ function ensureCartTable() {
             <th style="width:72px;text-align:right">Qty</th>
             <th style="width:90px;text-align:right">Price ✎</th>
             <th style="width:90px;text-align:right">Total</th>
+            ${state.taxCodes.length ? '<th style="width:84px">Tax</th>' : ''}
             <th style="width:40px"></th>
           </tr>
         </thead>
@@ -5155,11 +5288,19 @@ function rowHTML(line) {
                inputmode="decimal"
                title="Edit total for this line — Qty recalculates from Price" />
       </td>
+      ${state.taxCodes.length ? `<td>${taxSelectHTML(line, k)}</td>` : ''}
       <td style="text-align:center">
         <button class="remove-btn" onclick="removeFromCart('${k}')" title="Remove">×</button>
       </td>
     </tr>
   `;
+}
+
+function taxSelectHTML(line, k) {
+  const opts = state.taxCodes.map(t =>
+    `<option value="${escapeHtml(t.key)}"${t.key === line.taxCode ? ' selected' : ''}>${escapeHtml(taxCodeName(t.key))}</option>`).join('');
+  return `<select class="tax-select" onchange="updateCartTaxCode('${k}', this.value)" title="Tax code for this line">
+    <option value="">No tax</option>${opts}</select>`;
 }
 
 function appendCartRow(line) {
@@ -5190,7 +5331,12 @@ function updateCartRowDOM(line, isIncrement) {
 function renderSummary() {
   const lines = state.cart.length;
   const qty = cartQty();
-  const total = cartTotal();
+  const totals = cartTotals();
+  const total = totals.total;
+  const showTax = totals.tax !== 0;
+  const subRow = document.getElementById('sum-subtotal-row'), taxRow = document.getElementById('sum-tax-row');
+  if (subRow) subRow.style.display = showTax ? '' : 'none';
+  if (taxRow) taxRow.style.display = showTax ? '' : 'none';
   const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
   set('stat-lines', lines.toLocaleString());
   set('stat-qty', fmtQty(qty));
@@ -5198,6 +5344,8 @@ function renderSummary() {
   set('sum-lines', lines.toLocaleString());
   set('sum-qty', fmtQty(qty));
   set('sum-total', fmt(total));
+  set('sum-subtotal', fmt(totals.net));
+  set('sum-tax', fmt(totals.tax));
 }
 
 function renderReference() {
