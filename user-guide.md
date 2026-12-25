@@ -1,4 +1,4 @@
-# POS extension for Manager — User Guide (v2.7)
+# POS extension for Manager — User Guide (v2.8)
 
 This guide covers everyday use of the extension, in the order you'd actually touch things during a shift. It describes only what the extension actually does — nothing here is aspirational or simplified for effect.
 
@@ -32,6 +32,7 @@ If you scan/type a code that doesn't match anything, you'll be prompted to creat
 - **Qty** — the quantity being sold
 - **Price** — the unit price for this specific sale (doesn't change the item's default price in Manager, just this transaction)
 - **Total** — type the total amount you want to charge for the line instead, and Qty recalculates automatically from the existing price (rounded to 2 decimal places). Useful when you know the total you're charging but not the exact quantity.
+- **Tax** — shown only if your business has tax codes. It starts with the item's default tax code (set on the item in Manager) and can be changed for this line. Prices are before tax; the summary and the receipt show Subtotal, each tax and the Total.
 
 Remove a line with the **×** button, or clear the whole cart with **Clear**.
 
@@ -146,7 +147,7 @@ Click **Save Changes** to write it back to Manager. Note: editing an already-pai
 - **Accounts Receivable resolution.** Every Receipt/Payment/Journal Entry needs the correct AR control account. The extension tries the customer's own configured account first, then a few automatic lookups (an AR account already used on an existing receipt, then the Chart of Accounts' flagged AR account). There is **no hardcoded fallback** — if none of those resolve, the transaction is stopped with an error rather than posting to a guessed account. To resolve it, post one transaction manually in Manager.io first: open a Sales Invoice and use its **Copy to → New Receipt** button, which records the correct Accounts Receivable account. The extension then reuses that account for subsequent transactions.
 - **Return-quantity tracking** assumes Credit Notes created outside this extension also set the invoice reference field — if you post returns manually in Manager without linking them to the invoice, "already returned" quantities here may undercount for those.
 - **Credit/Due calculations** net four sources — Receipts, Credit Notes, Journal Entries, and refund Payments — all read live from Manager. Money that moved some other way (a manual entry that doesn't reference the invoice) won't show up in these figures.
-- **Stock quantities** shown are calculated from your transaction history (starting balances, purchases, sales, returns, write-offs) and may not always match Manager's own item balance in complex scenarios — treat it as a strong indicator, not a guaranteed audit-grade figure.
+- **Stock quantities** shown are calculated from your transaction history (starting balances, purchases, sales, returns, write-offs, and journal entries with an item and qty) and may not always match Manager's own item balance in complex scenarios — treat it as a strong indicator, not a guaranteed audit-grade figure.
 - **PDF receipts with non-Latin names**: Urdu/Arabic (and other non-Latin) names may not render in the generated PDF — they can come out blank or as isolated, unjoined characters. Treat this as a known limitation and rely on the printed/thermal receipt for those names.
 
 Always verify sales, receipts, returns, and credit adjustments against your official Manager.io reports before relying on them for accounting or reconciliation. This is a free, independent, community-built tool — not affiliated with or endorsed by Manager.io.
