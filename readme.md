@@ -4,7 +4,7 @@
 >
 > The jsPDF library is bundled inline, so PDF generation works fully offline. The only thing loaded from the network is web fonts (Google Fonts), which degrade gracefully to system fonts when offline — so the extension is *nearly* self-contained rather than 100% air-gapped.
 
-**Current version: v2.8**
+**Current version: v2.8.1**
 
 This README is written to match exactly what the current `index.html` does — every API endpoint it calls, every assumption it makes, and every known limitation — so there's a clear, honest record of the extension's behavior before you put it in front of real transactions.
 
@@ -160,6 +160,10 @@ This extension was built using the **[Manager.io Developer Toolkit](https://gith
 
 ## 📝 Changelog
 
+### v2.8.1 — 2026-12-30 (README and version number only)
+- **Added:** the KSL Solutions website, kslsolutions.net, under Author.
+- **Version:** the version shown in the extension is now v2.8.1. Nothing else changed in the extension.
+
 ### v2.8 — 2026-12-25
 Two requests from the Manager forum (thanks Mohamed.Yassin):
 - **Stock now counts journal entries.** The Stock figure in the cart now includes inventory items moved by journal entries (for example moving manufactured goods from production in progress to finished goods). Same rule as Manager: only journal entries with the Qty column switched on are counted; a debit line adds stock and a credit line removes it. Before this, such stock was missing from the POS.
@@ -187,5 +191,7 @@ Free to use, modify, and share. Attribution appreciated but not required.
 ## 👤 Author
 
 **ksl1816** — [github.com/ksl1816](https://github.com/ksl1816)
+
+**Website:** [kslsolutions.net](https://kslsolutions.net/) — KSL Solutions, custom Manager.io extensions and support
 
 Contributions, bug reports, and feature suggestions are welcome — open an issue or pull request.
